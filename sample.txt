@@ -1,0 +1,104 @@
+LEARNER GUIDE
+PROJECT 02 | PYTHON PROGRAMMING
+Number Guessing Game & Word Counter
+Beginner About 5 hours Python Programming
+WHAT YOU WILL BUILD
+Create a terminal game with randomized numbers and a file-based word counter tool.
+Make a terminal guessing game with a score, and a small tool that reads a text file and reports the most
+common words.
+YOUR REQUIREMENTS
+• Random library integration
+• Attempt counter & scoring system
+• Text file reading and word frequency analysis
+WHAT YOU WILL LEARN
+• Using the random module
+• Counting with dictionaries
+• Reading text files safely
+• Sorting results by frequency
+MATERIALS YOU NEED
+TOOL Python 3.10 or newer
+Free from python.org.
+DATA A sample text file
+Save any public-domain text (for example a short story from gutenberg.org) as sample.txt
+in your project folder.
+READING Python docs: random and collections.Counter
+Read the first examples for random.randint and collections.Counter in the standard library
+documentation.
+TOOL VS Code or IDLE
+Any editor you are comfortable with.
+InternCircle Task Guide | Python Programming | Project 2 Page 1 of 3
+Free learning material for registered InternCircle interns | Need help? Open a support request in your dashboard
+CONTINUED
+STEP-BY-STEP GUIDE
+1 Design the game rules
+Decide the range (1 to 100), the number of attempts allowed and how the score works, for example 100
+minus 10 points per wrong guess.
+2 Pick a secret number
+Import random and use random.randint(1, 100) to choose the number once, before the guessing loop
+starts.
+3 Write the guess loop
+Loop while attempts remain. Read a guess, validate it is a whole number, then print Too high, Too low or
+Correct. Count every valid guess.
+4 Add scoring and replay
+When the player wins or runs out of attempts, print the score and ask whether to play again. Keep the
+best score in a variable.
+5 Read the text file
+Open sample.txt using a with block and encoding='utf-8'. Read the whole text and handle
+FileNotFoundError with a helpful message.
+6 Clean and count the words
+Make the text lower case, remove punctuation with str.translate, split into words and count them with
+collections.Counter.
+7 Show the top 10
+Print the ten most common words with their counts, aligned in neat columns. Also print the total number
+of words and unique words.
+8 Combine into one program
+Add a start menu: 1 Play the game, 2 Count words in a file, 3 Quit. Test each path.
+WORKED EXAMPLE OF A FINISHED PROJECT
+Word frequency core
+The counting part of the program. The game has its own loop; combine both with a menu.
+import string
+from collections import Counter
+def count_words(path):
+ try:
+ with open(path, encoding="utf-8") as f:
+ text = f.read().lower()
+ except FileNotFoundError:
+InternCircle Task Guide | Python Programming | Project 2 Page 2 of 3
+Free learning material for registered InternCircle interns | Need help? Open a support request in your dashboard
+CONTINUED
+ print("File not found:", path)
+ return None
+ text = text.translate(str.maketrans("", "", string.punctuation))
+ words = text.split()
+ return Counter(words)
+counts = count_words("sample.txt")
+if counts:
+ print("Total words:", sum(counts.values()))
+ print("Unique words:", len(counts))
+ for word, n in counts.most_common(10):
+ print(f"{word:<15}{n:>5}")
+CHECK YOUR WORK BEFORE YOU SUBMIT
+The game never crashes on invalid guesses
+Attempts and score are shown at the end
+The word counter ignores case and punctuation
+A missing file gives a friendly message
+The menu lets you switch between tools
+Your code includes comments and clear names
+WHAT TO SUBMIT
+• A link to your code
+• A short description of your scoring rule
+• A screenshot or text copy of one game and one word-count run
+You submit a link. Put your files in Google Drive, GitHub, Figma, YouTube or similar, allow anyone with the link to view
+them, and paste the link when you submit.
+COMMON MISTAKES TO AVOID
+• Import random once at the top; do not re-pick the number on every guess.
+• Common words like the and and will dominate; mention this in your note.
+• Always open files with a with block so they close properly.
+• Test the edge cases: guess 1, guess 100, empty file.
+EXPECTED OUTCOME
+Understand loops, random module, and basic string manipulation in Python.
+Submit your work from the My Tasks page of your dashboard. A mentor reviews it and sends feedback; if changes are
+requested you can update and resubmit. Write your own solution - the example above shows the standard to aim for, not
+something to copy.
+InternCircle Task Guide | Python Programming | Project 2 Page 3 of 3
+Free learning material for registered InternCircle interns | Need help? Open a support request in your dashboard
